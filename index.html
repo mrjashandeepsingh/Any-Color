@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Any Color | Random Color Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="master-box">
+        <div class="upper-box">
+            <div class="bg-color-box" style="color: inherit;">
+                <div class="up-clr-box">
+                    <span class="logo">Any Color</span>
+                    <button class="generate-btn" >Generate</button>
+                </div>
+                <div class="lo-clr-box">
+                    <div>
+                        <p>Active color</p>
+                        <h2 class="generated-clr-hex heading-hex">#xxxxxx</h2>
+                    </div>
+                    <div class="color-boxes">
+                        <div class="clr1 clr"></div>
+                        <div class="clr2 clr"></div>
+                        <div class="clr3 clr"></div>
+                        <div class="clr4 clr"></div>
+                        <div class="clr5 clr"></div>
+                        <div class="clr6 clr"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="copy-box">
+                <div class="hex-box box">
+                    <p style="font-weight: 900; margin-top: 10px;">HEX</p>
+                    <h5 class="generated-clr-hex gen-clr">#xxxxxx</h5>
+                </div>
+                <div class="rgb-box box">
+                    <p style="font-weight: 900; margin-top: 10px;">RGB</p>
+                    <h5 class="generated-clr-rgb gen-clr">rgb(xxx,xxx,xxx)</h5>
+                </div>
+                <div class="hsl-box box">
+                    <p style="font-weight: 900; margin-top: 10px;">HSL</p>
+                    <h5 class="generated-clr-hsl gen-clr">hsl(xxx,xxx%,xxx%)</h5>
+                </div>
+            </div>
+        </div>
+        <div class="lower-box">
+            <div class="hex-code-input">
+                <p>HEX code</p>
+                <input type="text" class="generated-clr-hex gen-clr" name="hexCode" value="#xxxxxx">
+            </div>
+            <div class="hue-box">
+                <p>Hue</p>
+                <div>
+                    <input type="range" name="hue" id="hue" min="0" max="359" step="1" oninput="document.getElementById('hue-value').textContent = this.value">
+                    <output id="hue-value" for="hue">180</output><span>&deg;</span>
+                </div>
+            </div>
+            <div class="saturation-box">
+                <p>Saturation</p>
+                <div>
+                    <input type="range" name="saturation" id="saturation" min="0" max="100" step="1" oninput="document.getElementById('saturation-value').textContent = this.value">
+                    <output id="saturation-value" for="saturation">50</output><span>%</span>
+                </div>
+            </div>
+            <div class="light-box">
+                <p>Lightness</p>
+                <div>
+                    <input type="range" name="light" id="light" min="0" max="100" step="1" oninput="document.getElementById('light-value').textContent = this.value">
+                    <output id="light-value" for="light">50</output><span>%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div></div>
+    <script src="script.js"></script>
+</body>
+</html>
