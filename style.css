@@ -241,7 +241,7 @@ kbd {
 
     .master-box {
         width: 94vw;
-        height: 94vh;
+        height: 101%;
         margin: 14px auto;
         border-radius: 28px;
         padding-bottom: 20px;
@@ -250,6 +250,10 @@ kbd {
     .bg-color-box {
         border-radius: 28px 28px 0 0;
         padding: 20px;
+    }
+
+    .logo {
+        width: 104px;
     }
 
     .generate-btn {
