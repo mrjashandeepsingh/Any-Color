@@ -5,6 +5,7 @@
     font-size: 20px;
     user-select: none;
     -webkit-user-select: none; 
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -18,8 +19,9 @@ body {
 }
 
 .master-box {
-    height: 600px;
-    width: 1000px;
+    height: 620px;
+    /* width: 1000px; */
+    width: 72vw;
     margin: 40px;
     margin-bottom: 0;
     background-color: #1d1d20f5;
@@ -79,20 +81,21 @@ kbd {
 }
 
 .logo {
-    border: 1px solid #e0e0e046;
-    background-color: #e6e6e644;
+    border: 1px solid #f3f3f380;
+    background-color: #ebebeb1b;
     box-sizing: border-box;
     width: 104px;
     height: 40px;
-    padding: 10px;
+    padding: 11px;
     border-radius: 30px;
     font-size: 16px;
+    font-weight: 700;
     color: inherit;
 }
 
 .generate-btn {
-    border: 1px solid #e0e0e046;
-    background-color: #e6e6e644;
+    border: 1px solid #f3f3f380;
+    background-color: #ebebeb1b;
     border-radius: 30px;
     padding: 10px;
     width: 100px;
@@ -100,6 +103,13 @@ kbd {
     font-size: 16px;
     color: inherit;
     cursor: pointer;
+    font-weight: 700;
+}
+
+.generate-btn:hover {
+    border: 1px solid #f3f3f380;
+    background-color: #ebebeb50;
+
 }
 
 .gen-clr {
@@ -117,22 +127,30 @@ kbd {
     display: flex;
     justify-content: space-evenly;
     border-radius: 20px 30px;
-    padding: 0 10px;
+    padding: 10px 10px;
 }
 
 .copy-box h5 {
-    margin: 2px 0 0 6px;
+    margin: 0 0 0 6px;
 }
+
+
 
 .box {
     display: block;
-    width: 40%;
-    padding: 20px;
+    width: 30%;
+    height: 100px;
+    padding: 10px;
 }
 
 .box:hover {
-    background-color:#252528e2;
-    border-radius: 200px;
+    background-color:#2e2e32e2;
+    border-radius: 20px;
+}
+
+.box h5,
+.box p {
+    margin: 4px 0 18px 4px;
 }
 
 .lower-box {
@@ -144,10 +162,17 @@ kbd {
     border-top: 2px solid #2a2a2e;
 }
 
+.hex-code-input {
+    display: flex;
+    flex-direction: column;
+}
+
 .lower-box div div {
     display: flex;
     align-content: baseline;
 }
+
+
 
 .lower-box div input[type="text"] {
     width: 24vw;
@@ -216,7 +241,7 @@ kbd {
 
     .master-box {
         width: 94vw;
-        height: 100%;
+        height: 94vh;
         margin: 14px auto;
         border-radius: 28px;
         padding-bottom: 20px;
@@ -225,6 +250,10 @@ kbd {
     .bg-color-box {
         border-radius: 28px 28px 0 0;
         padding: 20px;
+    }
+
+    .generate-btn {
+        margin-top: 24px;
     }
 
     .lo-clr-box {
@@ -258,32 +287,55 @@ kbd {
 
     .box {
         width: 100%;
+        height: 44px;
         padding: 12px 16px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-radius: 16px;
+        border-radius: 20px;
         background-color: #18181b;
     }
 
     .box p,
     .box h5 {
-        margin: 0;
+        margin:0;
     }
-
+    
+    
     .lower-box {
         grid-template-columns: 1fr;
         padding: 12px 20px 0 20px;
         gap: 14px;
+        margin-top: 10px;
     }
-
+    
     .lower-box div p {
         margin: 0 0 6px 0;
     }
+    
+    .lower-box div input[type="text"] {
+        width: 40vw;
+    }
+    
+    
+    .hex-code-input {
+        display: flex;
+        flex-direction: column;
+    }
 
-    .lower-box div input[type="text"],
+    .input-box {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        padding: 2px;
+        justify-items:self-end;
+        column-gap: 16vw;
+    }
+    
     .lower-box div div input[type="range"] {
         width: 65vw;
         max-width: 100%;
+    }
+    .hide {
+        display: none;
     }
 }

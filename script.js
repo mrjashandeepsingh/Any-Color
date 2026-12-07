@@ -77,10 +77,12 @@ function applyColor(hex, { hue, saturation, lightness }, options = {}) {
   const { syncSliders = true, syncInput = true } = options;
   const contrastColor = getContrastTextColor(hex);
 
+
   colorDisplay.style.background = hex;
   colorDisplay.style.color = contrastColor;
   generateButton.style.borderColor = `${contrastColor}66`;
   logo.style.borderColor = `${contrastColor}66`;
+  // colorSwatches[0].style.backgroundColor = hex;
 
   hexDisplays.forEach((display) => {
     if (display !== hexInput) display.innerText = hex;
@@ -224,11 +226,7 @@ function initApp() {
   const activeColor = colorHistory[0];
   applyColor(activeColor.hex, activeColor.hsl);
 
-  if (window.innerWidth >= 1024) {
-    shortcutInfo = document.createElement('p');
-    shortcutInfo.innerHTML = 'Press <kbd>Spacebar</kbd> to generate color';
-    masterBox.nextElementSibling.append(shortcutInfo);
-  }
+  
 }
 
 document.addEventListener('keydown', (event) => {
@@ -304,6 +302,8 @@ generateButton.addEventListener('click', () => {
   applyColor(hex, hsl);
 });
 
+
+
 hexInput.addEventListener('input', () => {
   const rawHex = hexInput.value.trim();
   const cleanHex = rawHex.startsWith('#') ? rawHex : `#${rawHex}`;
@@ -315,9 +315,30 @@ hexInput.addEventListener('input', () => {
       ? `#${cleanHex[1]}${cleanHex[1]}${cleanHex[2]}${cleanHex[2]}${cleanHex[3]}${cleanHex[3]}`
       : cleanHex;
   const hsl = hexToHsl(normalizedHex);
-
+  // colorSwatches[0].style.backgroundColor = normalizedHex;
   applyColor(normalizedHex, hsl, { syncInput: false });
+
 });
+
+const upClrBox = document.querySelector('.up-clr-box');
+const inputBox = document.querySelector('.input-box');
+
+function moveGenerateButton() {
+  if (window.innerWidth <= 768) {
+    if (generateButton.parentElement !== inputBox) {
+      inputBox.append(generateButton);
+    }
+  }
+  else {
+    if (generateButton.parentElement == inputBox) {
+      upClrBox.append(generateButton);
+    }
+  }
+}
+
+window.addEventListener('resize', moveGenerateButton);
+moveGenerateButton();
+
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initApp);
