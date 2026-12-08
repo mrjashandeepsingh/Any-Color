@@ -23,7 +23,7 @@ const hueOutput = document.getElementById('hue-value');
 const saturationOutput = document.getElementById('saturation-value');
 const lightnessOutput = document.getElementById('light-value');
 
-let shortcutInfo = null;
+let shortcutInfo = true;
 let colorHistory = [];
 let activeColorIndex = 0;
 
@@ -230,15 +230,16 @@ function initApp() {
 }
 
 document.addEventListener('keydown', (event) => {
-  if (event.target.matches('input, textarea')) return;
+  if (event.target.matches('input')) return;
   if (event.code !== 'Space') return;
 
   event.preventDefault();
   generateButton.click();
 
+  const Info = document.querySelector('.shortcut-info');
+  const body = document.querySelector('body');
   if (shortcutInfo) {
-    shortcutInfo.remove();
-    shortcutInfo = null;
+    body.removeChild(Info);
   }
 });
 
